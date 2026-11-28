@@ -1,5 +1,7 @@
 # Sip and Chill Cafe — Website
 
+![Sip and Chill Cafe website](screenshot.png)
+
 Live site: https://sip-and-chill-cafe.netlify.app/
 
 A website for Sip and Chill Cafe, a pure-veg cafe in Chakan, Pune. Customers can
@@ -61,6 +63,7 @@ auth.html / auth.js   Customer sign in and sign up
 admin.html            Admin panel (orders + menu management)
 supabase-config.js    Public Supabase URL and anon key (no secrets in this file)
 images/               Menu and gallery photos
+screenshot.png        Screenshot of the live site (hero section)
 ```
 
 ## Challenges and learnings
