@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b5e5b">
+  <title>Sip and Chill Cafe — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0b5e5b; --teal-700: #084642; --teal-900: #052622;
+      --cream: #fbf7ee; --cream-2: #f4ecdd; --gold: #d4af37; --gold-2: #e8c96a;
+      --ink: #1d2b29; --muted: #6c7774; --red: #b3423f; --green: #2e9e5b;
+      --shadow: 0 10px 30px rgba(9, 45, 42, .12); --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Poppins', system-ui, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.55; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .admin-header { background: var(--teal-900); border-bottom: 3px solid var(--gold); color: var(--cream); }
+    .admin-header-inner { max-width: 1120px; margin: auto; padding: 14px 22px; display: flex; align-items: center; gap: 18px; }
+    .brand-script { font-family: 'Great Vibes', cursive; font-size: 2.1rem; color: var(--gold); line-height: 1; }
+    .brand-sub { display: block; font-size: .55rem; letter-spacing: .28em; font-weight: 700; margin-top: 4px; }
+    .admin-title { font-size: .9rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); margin-left: 10px; }
+    .header-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .who { font-size: .8rem; color: var(--cream-2); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wrap { max-width: 1120px; margin: auto; padding: 26px 22px 60px; }
+    .btn { border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 600; font-size: .92rem; transition: transform .15s, filter .15s; }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--teal-900); }
+    .btn-outline { background: transparent; border: 2px solid rgba(232,201,106,.7); color: var(--cream); }
+    .btn-danger { background: #fff1ef; color: var(--red); border: 1px solid #e7c3bf; }
+    .btn-small { padding: 9px 15px; font-size: .85rem; }
+    .btn-block { width: 100%; }
+
+    .login-card { max-width: 430px; margin: 7vh auto; background: #fff; border-radius: 22px; box-shadow: var(--shadow); padding: 38px 34px; border-top: 5px solid var(--gold); }
+    .login-card h1 { font-size: 1.7rem; margin: 14px 0 6px; color: var(--teal-900); }
+    .login-card p { color: var(--muted); margin: 0 0 26px; font-size: .92rem; }
+    .field { display: block; margin-bottom: 16px; }
+    .field > span { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--teal-700); margin-bottom: 7px; }
+    input[type=text], input[type=email], input[type=password], select {
+      width: 100%; border: 1.5px solid #d8dfdc; border-radius: 11px; padding: 12px 14px; background: #fff; color: var(--ink); font-size: .95rem;
+    }
+    input:focus, select:focus { outline: 2px solid rgba(212,175,55,.55); border-color: var(--gold); }
+    .error { background: #fff0ee; color: var(--red); border-left: 4px solid var(--red); padding: 11px 14px; border-radius: 8px; margin-bottom: 16px; font-size: .9rem; }
+    .banner { padding: 12px 16px; border-radius: 11px; margin-bottom: 18px; font-size: .9rem; font-weight: 500; }
+    .banner.ok { background: #e8f6ec; color: #1b6b3a; border-left: 4px solid var(--green); }
+    .banner.bad { background: #fff0ee; color: var(--red); border-left: 4px solid var(--red); }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 22px; border-bottom: 2px solid var(--cream-2); }
+    .tab { background: none; border: 0; padding: 12px 20px; font-size: 1rem; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -2px; }
+    .tab.active { color: var(--teal); border-bottom-color: var(--gold); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .toolbar h2 { font-size: 1.3rem; margin: 0; color: var(--teal-900); }
+    .toolbar .spacer { flex: 1; }
+    .toolbar select { width: auto; min-width: 170px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    .card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-bottom: 14px; }
+    .order-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .order-head h3 { margin: 0; font-size: 1.05rem; color: var(--teal-900); }
+    .pill { border-radius: 999px; padding: 4px 11px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; background: var(--cream-2); color: var(--teal-700); }
+    .pill.new { background: #fff3d6; color: #8a6300; }
+    .pill.confirmed { background: #e3f0ff; color: #205a9c; }
+    .pill.preparing { background: #efe5ff; color: #6335a5; }
+    .pill.ready { background: #e2f7ea; color: #1b7a43; }
+    .pill.delivered { background: #dff1ee; color: var(--teal); }
+    .pill.cancelled { background: #f6e2e0; color: var(--red); }
+    .order-meta { color: var(--muted); font-size: .82rem; margin: 6px 0 12px; }
+    .order-items { background: var(--cream); border-radius: 10px; padding: 12px 15px; font-size: .88rem; margin-bottom: 12px; }
+    .order-items div + div { margin-top: 4px; }
+    .order-total { font-weight: 700; color: var(--teal-900); margin-bottom: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    details.add-box { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 22px; padding: 0 20px 20px; }
+    details.add-box summary { cursor: pointer; padding: 16px 0; font-weight: 700; color: var(--teal-900); }
+    .add-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .cat-group h3 { color: var(--teal); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin: 26px 0 10px; }
+    .item-row { display: grid; grid-template-columns: minmax(160px, 1.1fr) minmax(180px, 1.5fr) minmax(170px, 1.1fr) minmax(150px, .9fr); gap: 12px; align-items: end; }
+    .item-row .field { margin: 0; }
+    .item-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+    .avail { display: flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 600; color: var(--teal-700); }
+    .avail input { width: 19px; height: 19px; accent-color: var(--teal); }
+    .hint { font-size: .72rem; color: var(--muted); margin-top: 4px; }
+    .empty { text-align: center; color: var(--muted); background: #fff; padding: 40px; border-radius: var(--radius); }
+    .hidden { display: none !important; }
+    @media (max-width: 860px) { .item-row { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+      .item-row { grid-template-columns: 1fr; }
+      .admin-header-inner { flex-wrap: wrap; }
+      .admin-title { margin-left: 0; }
+      .who { display: none; }
+      .wrap { padding: 18px 14px 50px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div><span class="brand-script">Sip and Chill</span><span class="brand-sub">CAFE &middot; CHAKAN</span></div>
+      <span class="admin-title">Admin Panel</span>
+      <div class="header-right hidden" id="headerRight">
+        <span class="who" id="who"></span>
+        <button class="btn btn-outline btn-small" id="logout" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="login-card" id="loginScreen">
+      <h1>Staff sign in</h1>
+      <p>Manage orders and the menu for Sip and Chill Cafe.</p>
+      <div class="error hidden" id="loginError">Wrong email or password. Please try again.</div>
+      <form id="loginForm">
+        <label class="field"><span>Email address</span>
+          <input id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+        <label class="field"><span>Password</span>
+          <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"></label>
+        <button class="btn btn-teal btn-block" id="loginBtn" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <div id="appScreen" class="hidden">
+      <div class="banner hidden" id="banner"></div>
+      <nav class="tabs" aria-label="Admin sections">
+        <button class="tab active" data-tab="orders" type="button">Orders</button>
+        <button class="tab" data-tab="menu" type="button">Menu</button>
+      </nav>
+
+      <section id="ordersPanel">
+        <div class="toolbar">
+          <h2>Orders</h2><span class="spacer"></span>
+          <label><span class="sr-only">Filter by status</span>
+            <select id="statusFilter" aria-label="Filter orders by status">
+              <option value="all">All orders</option><option value="new">New</option>
+              <option value="confirmed">Confirmed</option><option value="preparing">Preparing</option>
+              <option value="ready">Ready</option><option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </label>
+          <button class="btn btn-teal btn-small" id="refreshOrders" type="button">Refresh</button>
+        </div>
+        <div id="ordersList"><div class="empty">Loading orders...</div></div>
+      </section>
+
+      <section id="menuPanel" class="hidden">
+        <div class="toolbar"><h2>Menu</h2><span class="spacer"></span>
+          <button class="btn btn-teal btn-small" id="refreshMenu" type="button">Refresh</button>
+        </div>
+        <details class="add-box">
+          <summary>Add a new item</summary>
+          <div class="add-grid">
+            <label class="field"><span>Item ID (short, unique)</span><input id="newId" type="text" placeholder="p-special-pizza"></label>
+            <label class="field"><span>Name</span><input id="newName" type="text" placeholder="Special Pizza"></label>
+            <label class="field"><span>Category</span><select id="newCat"></select></label>
+            <label class="field"><span>Description</span><input id="newDesc" type="text" placeholder="A short, tasty description"></label>
+            <label class="field"><span>Options and prices</span><input id="newVariants" type="text" placeholder="Regular=99, Large=149"></label>
+            <label class="field"><span>Photo file name</span><input id="newImg" type="text" placeholder="images/pizza-1.jpg"></label>
+          </div>
+          <button class="btn btn-gold" id="addItem" type="button">Add item to menu</button>
+        </details>
+        <div id="menuList"><div class="empty">Loading menu...</div></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var $ = function (s) { return document.querySelector(s); };
+    var SB = null, allOrders = [], allItems = [];
+    var CATS = [
+      ['momos','Momos'], ['burger','Burgers'], ['pizza','Pizza'], ['wraps','Wraps & Rolls'],
+      ['fries','French Fries'], ['nuggets','Nuggets'], ['coffee','Hot Coffee'],
+      ['coldcoffee','Cold Coffee'], ['sandwiches','Sandwiches'], ['maggi','Maggi'],
+      ['milkshake','Milkshakes'], ['mocktails','Mocktails'], ['extras','Extras'],
+      ['combo','Combo Offers'], ['meal','Meal Combos']
+    ];
+    var NEXT = { 'new':'confirmed', 'confirmed':'preparing', 'preparing':'ready', 'ready':'delivered' };
+
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+    function inr(n) { return '\u20B9' + Number(n || 0).toLocaleString('en-IN'); }
+    function say(msg, bad) {
+      var b = $('#banner');
+      b.textContent = msg;
+      b.className = 'banner ' + (bad ? 'bad' : 'ok');
+      b.classList.remove('hidden');
+    }
+
+    function initClient() {
+      var cfg = window.SIP_CHILL_SUPABASE;
+      if (!cfg || !window.supabase || !window.supabase.createClient) {
+        $('#loginError').textContent = 'Could not load the Supabase library. Check your connection and refresh the page.';
+        $('#loginError').classList.remove('hidden');
+        return false;
+      }
+      SB = window.supabase.createClient(cfg.url, cfg.anonKey);
+      return true;
+    }
+    function showApp(user) {
+      $('#loginScreen').classList.add('hidden');
+      $('#appScreen').classList.remove('hidden');
+      $('#headerRight').classList.remove('hidden');
+      $('#who').textContent = user || '';
+      loadOrders();
+      loadMenu();
+    }
+    function showLogin() {
+      $('#appScreen').classList.add('hidden');
+      $('#headerRight').classList.add('hidden');
+      $('#loginScreen').classList.remove('hidden');
+    }
+
+    /* ---------- orders ---------- */
+    function loadOrders() {
+      SB.from('orders').select('*').order('created_at', { ascending: false }).then(function (res) {
+        if (res.error) { $('#ordersList').innerHTML = '<div class="empty">Could not load orders: ' + esc(res.error.message) + '</div>'; return; }
+        allOrders = res.data || [];
+        drawOrders();
+      });
+    }
+    function drawOrders() {
+      var filter = $('#statusFilter').value;
+      var list = allOrders.filter(function (o) { return filter === 'all' || o.status === filter; });
+      if (!list.length) { $('#ordersList').innerHTML = '<div class="empty">No orders to show.</div>'; return; }
+      $('#ordersList').innerHTML = list.map(function (o) {
+        var when = o.created_at ? new Date(o.created_at).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' }) : '';
+        var lines = (o.items || []).map(function (i) {
+          return '<div>' + esc(i.qty) + ' x ' + esc(i.name) + (i.variant ? ' (' + esc(i.variant) + ')' : '') +
+                 ' \u2014 ' + inr(Number(i.price) * Number(i.qty)) + '</div>';
+        }).join('');
+        var next = NEXT[o.status], actions = '';
+        if (next) actions += '<button class="btn btn-teal btn-small" data-status="' + next + '" data-id="' + esc(o.id) + '">Mark as ' + esc(next) + '</button>';
+        if (o.status !== 'delivered' && o.status !== 'cancelled')
+          actions += '<button class="btn btn-danger btn-small" data-status="cancelled" data-id="' + esc(o.id) + '">Cancel order</button>';
+        return '<article class="card">' +
+          '<div class="order-head"><h3>' + esc(o.customer_name || 'Guest') + '</h3>' +
+            '<span class="pill ' + esc(o.status) + '">' + esc(o.status) + '</span></div>' +
+          '<div class="order-meta">' + esc(o.mode) + ' &middot; ' + esc(when) + '</div>' +
+          '<div class="order-items">' + (lines || '<div>No items</div>') + '</div>' +
+          '<div class="order-total">Total: ' + inr(o.total) + '</div>' +
+          '<div class="actions">' + actions + '</div></article>';
+      }).join('');
+    }
+    function changeStatus(id, status) {
+      SB.from('orders').update({ status: status }).eq('id', id).then(function (res) {
+        if (res.error) { say('Could not update the order: ' + res.error.message, true); return; }
+        say('Order marked as ' + status + '.');
+        loadOrders();
+      });
+    }
+
+    /* ---------- menu ---------- */
+    function variantsToText(v) {
+      return (v || []).map(function (pair) { return pair[0] + '=' + pair[1]; }).join(', ');
+    }
+    function textToVariants(text) {
+      var out = [];
+      String(text || '').split(',').forEach(function (part) {
+        if (!part.trim()) return;
+        var bits = part.split('=');
+        if (bits.length < 2) throw new Error('Write each option as Label=Price');
+        var label = bits[0].trim(), price = Number(bits.slice(1).join('=').trim());
+        if (!label || !isFinite(price) || price < 0) throw new Error('Invalid option: ' + part.trim());
+        out.push([label, price]);
+      });
+      if (!out.length) throw new Error('Add at least one option and price');
+      return out;
+    }
+    function loadMenu() {
+      SB.from('menu_items').select('*').order('sort_order', { ascending: true }).then(function (res) {
+        if (res.error) { $('#menuList').innerHTML = '<div class="empty">Could not load the menu: ' + esc(res.error.message) + '</div>'; return; }
+        allItems = res.data || [];
+        drawMenu();
+      });
+    }
+    function drawMenu() {
+      if (!allItems.length) { $('#menuList').innerHTML = '<div class="empty">The menu is empty. Add your first item above.</div>'; return; }
+      var html = CATS.map(function (cat) {
+        var rows = allItems.filter(function (it) { return it.category === cat[0]; });
+        if (!rows.length) return '';
+        return '<div class="cat-group"><h3>' + esc(cat[1]) + ' (' + rows.length + ')</h3>' +
+          rows.map(function (it) {
+            return '<div class="card item-row" data-row="' + esc(it.id) + '">' +
+              '<label class="field"><span>Name</span><input class="f-name" type="text" value="' + esc(it.name) + '"></label>' +
+              '<label class="field"><span>Description</span><input class="f-desc" type="text" value="' + esc(it.description) + '"></label>' +
+              '<label class="field"><span>Options and prices</span><input class="f-var" type="text" value="' + esc(variantsToText(it.variants)) + '">' +
+                '<span class="hint">Example: Regular=99, Large=149</span></label>' +
+              '<div class="item-actions">' +
+                '<label class="avail"><input class="f-avail" type="checkbox" ' + (it.is_available ? 'checked' : '') + '> Available</label>' +
+                '<label class="field"><span>Photo file</span><input class="f-img" type="text" value="' + esc(it.img || '') + '"></label>' +
+                '<button class="btn btn-teal btn-small" data-save="' + esc(it.id) + '" type="button">Save</button>' +
+                '<button class="btn btn-danger btn-small" data-del="' + esc(it.id) + '" type="button">Delete</button>' +
+              '</div></div>';
+          }).join('') + '</div>';
+      }).join('');
+      $('#menuList').innerHTML = html || '<div class="empty">No items in the known categories.</div>';
+    }
+    function rowValues(id) {
+      var row = document.querySelector('[data-row="' + CSS.escape(id) + '"]');
+      if (!row) throw new Error('Item not found');
+      return {
+        name: row.querySelector('.f-name').value.trim(),
+        description: row.querySelector('.f-desc').value.trim(),
+        variants: textToVariants(row.querySelector('.f-var').value),
+        is_available: row.querySelector('.f-avail').checked,
+        img: row.querySelector('.f-img').value.trim()
+      };
+    }
+
+    /* ---------- events ---------- */
+    $('#loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = $('#loginError'), btn = $('#loginBtn');
+      err.classList.add('hidden');
+      btn.disabled = true; btn.textContent = 'Signing in...';
+      SB.auth.signInWithPassword({
+        email: $('#loginEmail').value.trim(), password: $('#loginPassword').value
+      }).then(function (res) {
+        btn.disabled = false; btn.textContent = 'Sign in';
+        if (res.error) { err.textContent = 'Wrong email or password. Please try again.'; err.classList.remove('hidden'); return; }
+        $('#loginPassword').value = '';
+        showApp(res.data.user.email);
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = 'Sign in';
+        err.textContent = 'Could not reach the sign-in service. Check your connection and try again.';
+        err.classList.remove('hidden');
+      });
+    });
+    $('#logout').addEventListener('click', function () { SB.auth.signOut().then(showLogin); });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (tab) {
+      tab.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+          t.classList.toggle('active', t === tab);
+        });
+        ['orders', 'menu'].forEach(function (p) {
+          $('#' + p + 'Panel').classList.toggle('hidden', p !== tab.dataset.tab);
+        });
+      });
+    });
+    $('#statusFilter').addEventListener('change', drawOrders);
+    $('#refreshOrders').addEventListener('click', loadOrders);
+    $('#refreshMenu').addEventListener('click', loadMenu);
+    $('#ordersList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-status]');
+      if (b) changeStatus(b.dataset.id, b.dataset.status);
+    });
+    $('#menuList').addEventListener('click', function (e) {
+      var save = e.target.closest('[data-save]');
+      if (save) {
+        try {
+          var vals = rowValues(save.dataset.save);
+          SB.from('menu_items').update(vals).eq('id', save.dataset.save).then(function (res) {
+            if (res.error) { say('Could not save: ' + res.error.message, true); return; }
+            say('Saved. The public menu will show this on its next load.');
+            loadMenu();
+          });
+        } catch (err) { say(err.message, true); }
+        return;
+      }
+      var del = e.target.closest('[data-del]');
+      if (del) {
+        if (!window.confirm('Delete this item from the menu? This cannot be undone.')) return;
+        SB.from('menu_items').delete().eq('id', del.dataset.del).then(function (res) {
+          if (res.error) { say('Could not delete: ' + res.error.message, true); return; }
+          say('Item deleted.');
+          loadMenu();
+        });
+      }
+    });
+    $('#addItem').addEventListener('click', function () {
+      try {
+        var id = $('#newId').value.trim().toLowerCase();
+        if (!id || !/^[a-z0-9-]+$/.test(id)) throw new Error('Use a short id with letters, numbers and dashes only');
+        var maxSort = allItems.reduce(function (n, i) { return Math.max(n, Number(i.sort_order) || 0); }, 0);
+        var row = {
+          id: id, name: $('#newName').value.trim(), category: $('#newCat').value,
+          description: $('#newDesc').value.trim(), variants: textToVariants($('#newVariants').value),
+          is_veg: true, is_available: true,
+          img: $('#newImg').value.trim() || 'images/pizza-1.jpg', sort_order: maxSort + 10
+        };
+        if (!row.name) throw new Error('Enter a name for the item');
+        SB.from('menu_items').insert([row]).then(function (res) {
+          if (res.error) { say('Could not add item: ' + res.error.message, true); return; }
+          say('Item added to the menu.');
+          ['newId','newName','newDesc','newVariants','newImg'].forEach(function (key) { $('#' + key).value = ''; });
+          loadMenu();
+        });
+      } catch (err) { say(err.message, true); }
+    });
+
+    CATS.forEach(function (cat) {
+      var opt = document.createElement('option');
+      opt.value = cat[0]; opt.textContent = cat[1];
+      $('#newCat').appendChild(opt);
+    });
+    if (!initClient()) return;
+    SB.auth.getSession().then(function (res) {
+      if (res.data && res.data.session) showApp(res.data.session.user && res.data.session.user.email);
+      else showLogin();
+    });
+    SB.auth.onAuthStateChange(function (event) { if (event === 'SIGNED_OUT') showLogin(); });
+  })();
+  </script>
+</body>
+</html>

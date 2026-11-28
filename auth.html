@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b5e5b">
+  <meta name="description" content="Sign in or create your Sip and Chill Cafe account to order faster and see your past orders.">
+  <title>Customer Sign In — Sip and Chill Cafe, Chakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-body">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Sip and Chill Cafe home">
+        <span class="brand-script">Sip and Chill</span>
+        <span class="brand-sub">CAFE &middot; CHAKAN</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:8793941190" aria-label="Call Sip and Chill Cafe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.28.56 3.5.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.22.19 2.4.56 3.5a1 1 0 0 1-.24 1z"/></svg>
+          <span>87939 41190</span>
+        </a>
+        <a class="auth-back" href="index.html">&larr; Back to menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="container auth-wrap">
+      <section class="auth-intro">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Pure Veg &middot; Chakan</span>
+        <h1>Your table is<br>ready, <em>chill</em> in.</h1>
+        <p>Sign in to order faster, save your delivery address and keep all your cafe orders in one place.</p>
+        <ul class="auth-perks">
+          <li><span>&#10003;</span> Faster checkout with your saved details</li>
+          <li><span>&#10003;</span> View your past orders and their status</li>
+          <li><span>&#10003;</span> Guest checkout is always available</li>
+        </ul>
+        <div class="auth-intro-foot">Sip and Chill Cafe &middot; Ambethan Road, Chakan</div>
+      </section>
+
+      <section class="auth-card" aria-label="Customer sign in and registration">
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+          <button type="button" class="auth-tab is-active" id="tabSignIn" role="tab" aria-selected="true" aria-controls="signInPanel">Sign In</button>
+          <button type="button" class="auth-tab" id="tabSignUp" role="tab" aria-selected="false" aria-controls="signUpPanel">Create Account</button>
+        </div>
+
+        <div class="auth-session-note" id="sessionNote" hidden>
+          You are signed in as <strong id="sessionName"></strong>.
+          <a href="index.html">Continue to the menu &rarr;</a>
+        </div>
+
+        <!-- Sign in -->
+        <div class="auth-panel" id="signInPanel" role="tabpanel" aria-labelledby="tabSignIn">
+          <h2>Welcome back</h2>
+          <p class="auth-sub">Sign in with your registered mobile number.</p>
+
+          <button type="button" class="btn btn-google btn-block" id="googleSignIn">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            Continue with Google
+          </button>
+
+          <div class="auth-divider"><span>or use your mobile number</span></div>
+
+          <form id="signInForm" novalidate>
+            <label class="auth-label" for="loginMobile">Mobile number</label>
+            <div class="auth-mobile-field">
+              <span class="auth-prefix">+91</span>
+              <input id="loginMobile" type="tel" inputmode="numeric" autocomplete="tel-national"
+                     maxlength="10" placeholder="9876543210" required>
+            </div>
+
+            <label class="auth-label" for="loginPassword">Password</label>
+            <input class="auth-input" id="loginPassword" type="password" autocomplete="current-password"
+                   placeholder="Enter your password" required>
+
+            <p class="auth-message" id="loginMessage" role="status" aria-live="polite" hidden></p>
+
+            <button class="btn btn-primary btn-block auth-submit" id="loginSubmit" type="submit">Sign In</button>
+          </form>
+
+          <p class="auth-switch">New to Sip and Chill? <button type="button" class="text-link" data-tab="signup">Create an account</button></p>
+          <p class="auth-fineprint">Your order can always be placed as a guest without an account.</p>
+        </div>
+
+        <!-- Sign up -->
+        <div class="auth-panel" id="signUpPanel" role="tabpanel" aria-labelledby="tabSignUp" hidden>
+          <h2>Create your account</h2>
+          <p class="auth-sub">No email needed &mdash; just your name and mobile number.</p>
+
+          <form id="signUpForm" novalidate>
+            <label class="auth-label" for="signupName">Full name</label>
+            <input class="auth-input" id="signupName" type="text" maxlength="60" autocomplete="name"
+                   placeholder="Your name" required>
+
+            <label class="auth-label" for="signupMobile">Mobile number</label>
+            <div class="auth-mobile-field">
+              <span class="auth-prefix">+91</span>
+              <input id="signupMobile" type="tel" inputmode="numeric" autocomplete="tel-national"
+                     maxlength="10" placeholder="9876543210" required>
+            </div>
+
+            <label class="auth-label" for="signupAddress">Delivery address <span>(optional)</span></label>
+            <textarea class="auth-input auth-textarea" id="signupAddress" rows="2" maxlength="200"
+                      placeholder="Flat, street, landmark, area"></textarea>
+
+            <label class="auth-label" for="signupPassword">Password</label>
+            <input class="auth-input" id="signupPassword" type="password" autocomplete="new-password"
+                   placeholder="At least 6 characters" required>
+
+            <label class="auth-label" for="signupConfirm">Confirm password</label>
+            <input class="auth-input" id="signupConfirm" type="password" autocomplete="new-password"
+                   placeholder="Repeat your password" required>
+
+            <p class="auth-message" id="signupMessage" role="status" aria-live="polite" hidden></p>
+
+            <button class="btn btn-gold btn-block auth-submit" id="signupSubmit" type="submit">Create Account</button>
+          </form>
+
+          <p class="auth-switch">Already have an account? <button type="button" class="text-link" data-tab="signin">Sign in</button></p>
+          <p class="auth-fineprint">Password sign-in with a mobile number is the free option. True OTP login needs a paid SMS service, which is not used here.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer auth-footer">
+    <div class="container footer-bottom">
+      <span>&copy; <span id="year">2026</span> Sip and Chill Cafe, Chakan. All rights reserved.</span>
+      <span>100% Pure Veg</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var $ = function (s) { return document.querySelector(s); };
+    var A = window.SipChillAuth;
+    var messageTimer;
+
+    $('#year').textContent = new Date().getFullYear();
+
+    function setMessage(el, text, ok) {
+      el.textContent = text;
+      el.classList.toggle('is-error', !ok);
+      el.classList.toggle('is-ok', !!ok);
+      el.hidden = !text;
+    }
+    function clearMessage(el) { setMessage(el, '', true); }
+    function busy(button, on, label) {
+      button.disabled = on;
+      button.textContent = on ? 'Please wait...' : label;
+    }
+    function switchTab(which) {
+      var up = which === 'signup';
+      $('#tabSignUp').classList.toggle('is-active', up);
+      $('#tabSignIn').classList.toggle('is-active', !up);
+      $('#tabSignUp').setAttribute('aria-selected', String(up));
+      $('#tabSignIn').setAttribute('aria-selected', String(!up));
+      $('#signUpPanel').hidden = !up;
+      $('#signInPanel').hidden = up;
+      clearMessage($('#loginMessage'));
+      clearMessage($('#signupMessage'));
+    }
+    $('#tabSignIn').addEventListener('click', function () { switchTab('signin'); });
+    $('#tabSignUp').addEventListener('click', function () { switchTab('signup'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) {
+      b.addEventListener('click', function () { switchTab(b.dataset.tab); });
+    });
+
+    function destination() {
+      return 'index.html' + (/^#/.test(location.hash) ? location.hash : '');
+    }
+
+    $('#signInForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var mobile = $('#loginMobile').value;
+      var password = $('#loginPassword').value;
+      var msg = $('#loginMessage');
+      clearMessage(msg);
+      if (!A || !A.isValidMobile(mobile)) { setMessage(msg, 'Enter a valid 10-digit Indian mobile number.', false); return; }
+      if (!password) { setMessage(msg, 'Please enter your password.', false); return; }
+      busy($('#loginSubmit'), true, 'Sign In');
+      A.signIn(mobile, password).then(function (res) {
+        if (!res || res.error) throw (res && res.error) || new Error('Sign-in failed.');
+        location.href = destination();
+      }).catch(function (err) {
+        busy($('#loginSubmit'), false, 'Sign In');
+        setMessage(msg, A ? A.friendlyError(err) : 'Sign-in service is unavailable.', false);
+      });
+    });
+
+    $('#signUpForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#signupName').value.trim();
+      var mobile = $('#signupMobile').value;
+      var address = $('#signupAddress').value.trim();
+      var password = $('#signupPassword').value;
+      var confirm = $('#signupConfirm').value;
+      var msg = $('#signupMessage');
+      clearMessage(msg);
+      if (name.length < 2) { setMessage(msg, 'Please enter your full name.', false); return; }
+      if (!A || !A.isValidMobile(mobile)) { setMessage(msg, 'Enter a valid 10-digit Indian mobile number.', false); return; }
+      if (password.length < 6) { setMessage(msg, 'Use a password of at least 6 characters.', false); return; }
+      if (password !== confirm) { setMessage(msg, 'The passwords do not match.', false); return; }
+      busy($('#signupSubmit'), true, 'Create Account');
+      A.signUp({ name: name, mobile: mobile, address: address, password: password }).then(function (res) {
+        if (!res || res.error) throw (res && res.error) || new Error('Registration failed.');
+        var user = res.data && res.data.user;
+        var session = res.data && res.data.session;
+        if (!session) {
+          busy($('#signupSubmit'), false, 'Create Account');
+          setMessage(msg, 'Your account was created. Email confirmation is still switched on for this project, so instant sign-in is not available yet. Please contact the cafe.', false);
+          return;
+        }
+        A.saveProfile(user, { name: name, mobile: mobile, address: address }).then(function () {
+          location.href = destination();
+        });
+      }).catch(function (err) {
+        busy($('#signupSubmit'), false, 'Create Account');
+        setMessage(msg, A ? A.friendlyError(err) : 'Sign-up service is unavailable.', false);
+      });
+    });
+
+    $('#googleSignIn').addEventListener('click', function () {
+      var msg = $('#loginMessage');
+      clearMessage(msg);
+      switchTab('signin');
+      if (!A) { setMessage(msg, 'Sign-in service is unavailable.', false); return; }
+      var back = window.location.href.split('?')[0].replace(/auth\.html.*$/, 'index.html');
+      A.signInWithGoogle(back).then(function (res) {
+        if (res && res.error) throw res.error;
+      }).catch(function (err) {
+        setMessage(msg, A.friendlyError(err), false);
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.auth-mobile-field input'), function (input) {
+      input.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 10); });
+    });
+
+    if (A) {
+      A.getSession().then(function (res) {
+        var user = res && res.data && res.data.session && res.data.session.user;
+        if (!user) return;
+        var p = A.profileFromMetadata(user);
+        $('#sessionName').textContent = p.name || 'customer';
+        $('#sessionNote').hidden = false;
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

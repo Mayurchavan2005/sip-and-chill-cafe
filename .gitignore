@@ -1,0 +1,7 @@
+# Secrets and local files — never commit these
+supabase-keys.txt
+supabase-setup.sql
+supabase-auth-setup.sql
+*.env
+.DS_Store
+Thumbs.db

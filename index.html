@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b5e5b">
+  <meta name="description" content="Sip and Chill Cafe, Chakan — pure veg burgers, pizza, momos, coffee and more. Order online on WhatsApp. Open daily 9:00 AM to 11:30 PM.">
+  <meta name="google-site-verification" content="vf3QC_6WV4erozp2AbskCozZhvbdpJd-nQrMdzO2YtA" />
+  <title>Sip and Chill Cafe — Chakan | Pure Veg Cafe &amp; Online Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Sip and Chill Cafe home">
+        <span class="brand-script">Sip and Chill</span>
+        <span class="brand-sub">CAFE &middot; CHAKAN</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#combos">Combos</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="auth-link" id="authLink" href="auth.html">Login / Sign up</a>
+        <div class="user-menu" id="userMenu" hidden>
+          <button type="button" class="user-name" id="ordersButton" aria-label="View my orders">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
+            <span id="userName">My Account</span>
+          </button>
+          <button type="button" class="logout-link" id="logoutButton">Logout</button>
+        </div>
+        <a class="header-phone" href="tel:8793941190" aria-label="Call Sip and Chill Cafe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.28.56 3.5.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.22.19 2.4.56 3.5a1 1 0 0 1-.24 1z"/></svg>
+          <span>87939 41190</span>
+        </a>
+        <button class="cart-button" id="cartButton" type="button" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.2 14.8h9.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.13 6H6.05l-.94-2H2v2h2l3.6 7.59-1.35 2.44C5.6 16.37 6.48 18 8 18h11v-2H8z"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Pure Veg &middot; Made Fresh &middot; Chakan</span>
+          <h1>Good food.<br>Good vibes.<br><em>Sip &amp; Chill.</em></h1>
+          <p class="hero-lead">From our fresh pizzas and juicy burgers to thick cold coffee and cosy corners — your favourite chill spot in Chakan is here. Dine in, take away, or get it delivered.</p>
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary" data-scroll="menu">Order Online
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a href="#menu" class="btn btn-outline">View Menu</a>
+          </div>
+          <div class="hero-badges">
+            <div class="open-badge">
+              <span class="pulse"></span>
+              <div><strong>Open Daily</strong><small>9:00 AM &ndash; 11:30 PM</small></div>
+            </div>
+            <div class="rating-badge" aria-label="100% pure vegetarian">
+              <span class="veg-mark"><span></span></span>
+              <div><strong>100% Pure Veg</strong><small>Always fresh</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="images/food-burgers-coffee.jpg" alt="Burgers and chocolate cold coffee served at Sip and Chill Cafe" fetchpriority="high">
+          </div>
+          <div class="hero-float hero-float-top">
+            <span class="float-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v9a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm13 2h2a3 3 0 0 1 0 6h-2M5 21h12"/></svg>
+            </span>
+            <div><strong>Cold Coffee</strong><small>Customer favourite</small></div>
+          </div>
+          <div class="hero-float hero-float-bottom">
+            <span class="float-star">&#9733;</span>
+            <div><strong>Made for chilling</strong><small>Teal sofas &amp; warm lights</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-wave" aria-hidden="true"></div>
+    </section>
+
+    <!-- Order bar -->
+    <section class="order-bar" aria-label="Choose order type">
+      <div class="container order-bar-inner">
+        <div class="order-bar-title">
+          <span class="order-bar-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM16 9h2a3 3 0 0 1 3 3v2h-5zM7 20a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+          </span>
+          <div><strong>How would you like your order?</strong><small>Choose a mode to get started</small></div>
+        </div>
+        <div class="mode-switch" id="modeSwitch" role="group" aria-label="Order mode">
+          <button type="button" class="mode-option is-active" data-mode="Delivery">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7zM7 19a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+            Delivery
+          </button>
+          <button type="button" class="mode-option" data-mode="Pickup">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+            Pickup
+          </button>
+          <button type="button" class="mode-option" data-mode="Dine-in">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 14v7M17 3c-2 2-3 5-3 8h6V3zM17 11v10"/></svg>
+            Dine-in
+          </button>
+        </div>
+        <button class="btn btn-gold start-order" id="startOrder" type="button">Start Order
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Our Menu</span>
+            <h2>Something for every craving</h2>
+          </div>
+          <p class="section-head-note">All items are 100% pure vegetarian. Prices shown in Indian Rupees (&#8377;).</p>
+        </div>
+
+        <div class="category-bar" id="categoryBar" role="tablist" aria-label="Menu categories"></div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Combos and offers -->
+    <section class="section combos-section" id="combos">
+      <div class="container">
+        <div class="section-head section-head-light">
+          <div>
+            <span class="kicker kicker-gold">Best Value</span>
+            <h2>Combos &amp; Offers</h2>
+          </div>
+          <p class="section-head-note">More of what you love, for less. Add any combo to your order.</p>
+        </div>
+
+        <div class="combo-heading">
+          <span class="combo-heading-line"></span>
+          <h3>Combo Offers <span class="pure-veg-pill">Pure Veg</span></h3>
+          <span class="combo-heading-line"></span>
+        </div>
+        <div class="combo-grid" id="comboGrid"></div>
+
+        <div class="combo-heading">
+          <span class="combo-heading-line"></span>
+          <h3>Special Meal Combos</h3>
+          <span class="combo-heading-line"></span>
+        </div>
+        <div class="combo-grid" id="mealGrid"></div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">The Vibe</span>
+            <h2>Come see it for yourself</h2>
+          </div>
+          <p class="section-head-note">Real photos of our cafe, our food and our little corner of Chakan.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <button class="gallery-item gallery-tall" type="button" data-src="images/interior-1.jpg" data-caption="Teal velvet seating and warm lights">
+            <img src="images/interior-1.jpg" alt="Teal velvet sofas and wood panelled walls inside Sip and Chill Cafe" loading="lazy"><span class="gallery-overlay">Interior</span>
+          </button>
+          <button class="gallery-item" type="button" data-src="images/food-pizza.jpg" data-caption="Fresh pizza, straight from the oven">
+            <img src="images/food-pizza.jpg" alt="Paneer pizza served at Sip and Chill Cafe" loading="lazy"><span class="gallery-overlay">Food</span>
+          </button>
+          <button class="gallery-item" type="button" data-src="images/exterior-1.jpg" data-caption="Our wooden signboard at the entrance">
+            <img src="images/exterior-1.jpg" alt="Sip and Chill Cafe wooden signboard with gold and black balloons" loading="lazy"><span class="gallery-overlay">Entrance</span>
+          </button>
+          <button class="gallery-item" type="button" data-src="images/food-burgers.jpg" data-caption="Burgers made to be enjoyed slowly">
+            <img src="images/food-burgers.jpg" alt="Fresh burgers served at Sip and Chill Cafe" loading="lazy"><span class="gallery-overlay">Food</span>
+          </button>
+          <button class="gallery-item" type="button" data-src="images/interior-3.jpg" data-caption="A cosy table, just waiting for you">
+            <img src="images/interior-3.jpg" alt="Cosy interior of Sip and Chill Cafe with teal sofas" loading="lazy"><span class="gallery-overlay">Interior</span>
+          </button>
+          <button class="gallery-item gallery-tall" type="button" data-src="images/food-burgers-coffee.jpg" data-caption="Burgers and cold coffee — our favourite combo">
+            <img src="images/food-burgers-coffee.jpg" alt="Burgers and chocolate cold coffee on a table at Sip and Chill Cafe" loading="lazy"><span class="gallery-overlay">Food</span>
+          </button>
+          <button class="gallery-item" type="button" data-src="images/exterior-2.jpg" data-caption="Welcome to Sip and Chill Cafe">
+            <img src="images/exterior-2.jpg" alt="Entrance of Sip and Chill Cafe in Chakan" loading="lazy"><span class="gallery-overlay">Outside</span>
+          </button>
+          <button class="gallery-item" type="button" data-src="images/interior-2.jpg" data-caption="Warm corners and good company">
+            <img src="images/interior-2.jpg" alt="Warm lighting and teal sofas inside Sip and Chill Cafe" loading="lazy"><span class="gallery-overlay">Interior</span>
+          </button>
+          <button class="gallery-item" type="button" data-src="images/exterior-3.jpg" data-caption="Our cafe, right here in Chakan">
+            <img src="images/exterior-3.jpg" alt="Outside view of Sip and Chill Cafe in Chakan" loading="lazy"><span class="gallery-overlay">Outside</span>
+          </button>
+          <button class="gallery-item" type="button" data-src="images/interior-4.jpg" data-caption="Settle in and stay a while">
+            <img src="images/interior-4.jpg" alt="Seating inside Sip and Chill Cafe" loading="lazy"><span class="gallery-overlay">Interior</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit us -->
+    <section class="section visit-section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-copy">
+          <span class="kicker">Find Us</span>
+          <h2>Come chill with us</h2>
+          <p class="visit-lead">Right here in the heart of Chakan. Walk in for a table, call your order in, or message us on WhatsApp — we are happy to help.</p>
+
+          <div class="info-list">
+            <div class="info-card">
+              <span class="info-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+              </span>
+              <div><strong>Address</strong><span>QV85+8FP, Ambethan Rd, near Zritaimata Washing, CenterChakan, Chakan, Maharashtra 410501, India</span></div>
+            </div>
+            <div class="info-card">
+              <span class="info-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              </span>
+              <div><strong>Opening Hours</strong><span>Every day, 9:00 AM &ndash; 11:30 PM</span></div>
+            </div>
+            <div class="info-card">
+              <span class="info-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.28.56 3.5.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.22.19 2.4.56 3.5a1 1 0 0 1-.24 1z"/></svg>
+              </span>
+              <div><strong>Phone</strong><span><a href="tel:8793941190">87939 41190</a> &middot; Call or WhatsApp for orders</span></div>
+            </div>
+          </div>
+
+          <div class="visit-buttons">
+            <a href="https://maps.app.goo.gl/omu11q3dMLSo987fA" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Get Directions
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a href="https://wa.me/918793941190" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-2-1.2 7.5 7.5 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.3-.3v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.1 3c.1.2 1.9 2.9 4.6 4.1.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.3.2-.7.2-1.3.1-1.4-.1-.2-.2-.3-.4-.4z"/></svg>
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+
+        <div class="visit-map">
+          <iframe title="Map showing Sip and Chill Cafe in Chakan" src="https://www.google.com/maps?q=Sip%20and%20Chill%20Cafe%2C%20Ambethan%20Rd%2C%20Chakan%2C%20Maharashtra%20410501&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="map-cover-link" href="https://maps.app.goo.gl/omu11q3dMLSo987fA" target="_blank" rel="noopener noreferrer" aria-label="Open directions in Google Maps"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-script">Sip and Chill</span>
+        <span class="brand-sub">CAFE &middot; CHAKAN</span>
+        <p>Pure vegetarian food, honest prices, and a place to slow down. Made for the people of Chakan.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <p>QV85+8FP, Ambethan Rd, near Zritaimata Washing, CenterChakan, Chakan, Maharashtra 410501, India</p>
+        <a href="https://maps.app.goo.gl/omu11q3dMLSo987fA" target="_blank" rel="noopener noreferrer">Get directions &rarr;</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Every day<br>9:00 AM &ndash; 11:30 PM</p>
+      </div>
+      <div class="footer-col">
+        <h4>Order</h4>
+        <p><a href="tel:8793941190">87939 41190</a></p>
+        <a href="https://wa.me/918793941190" target="_blank" rel="noopener noreferrer">WhatsApp &rarr;</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; <span id="year">2026</span> Sip and Chill Cafe, Chakan. All rights reserved.</span>
+      <span>100% Pure Veg</span>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Your order">
+    <div class="cart-header">
+      <div>
+        <span class="cart-eyebrow">Your Order</span>
+        <h2 id="cartModeTitle">Delivery Order</h2>
+      </div>
+      <button class="icon-close" id="closeCart" type="button" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-mode-mini" id="cartModeMini">
+      <button type="button" class="mode-option" data-mode="Delivery">Delivery</button>
+      <button type="button" class="mode-option" data-mode="Pickup">Pickup</button>
+      <button type="button" class="mode-option" data-mode="Dine-in">Dine-in</button>
+    </div>
+
+    <div class="cart-body" id="cartBody"></div>
+
+    <div class="cart-footer">
+      <label class="name-field" for="customerName">Your name <span>(for the order)</span></label>
+      <input id="customerName" type="text" maxlength="60" placeholder="Enter your name" autocomplete="name">
+      <label class="name-field" for="customerMobile">Mobile number <span>(10 digits)</span></label>
+      <div class="checkout-mobile-field">
+        <span class="checkout-prefix">+91</span>
+        <input id="customerMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" autocomplete="tel-national">
+      </div>
+      <div id="addressWrap">
+        <label class="name-field" for="customerAddress">Delivery address</label>
+        <textarea id="customerAddress" class="checkout-address" rows="2" maxlength="200" placeholder="Flat, street, landmark, area"></textarea>
+      </div>
+      <p class="checkout-error" id="checkoutError" role="alert" hidden></p>
+      <p class="cart-note" id="guestNote">Guest checkout is welcome. Please add your name, mobile number and address.</p>
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">&#8377;0</strong>
+      </div>
+      <p class="cart-note">Order confirmation happens on WhatsApp. Payment is collected at the cafe.</p>
+      <button class="btn btn-whatsapp btn-block" id="placeOrder" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-2-1.2 7.5 7.5 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.3-.3v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.1 3c.1.2 1.9 2.9 4.6 4.1.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.3.2-.7.2-1.3.1-1.4-.1-.2-.2-.3-.4-.4z"/></svg>
+        Place Order on WhatsApp
+      </button>
+      <a href="tel:8793941190" class="btn btn-outline btn-block">Call to Order &mdash; 87939 41190</a>
+    </div>
+  </aside>
+
+  <!-- My orders -->
+  <div class="modal-overlay" id="ordersModal" hidden>
+    <div class="orders-modal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+      <div class="orders-header">
+        <div>
+          <span class="cart-eyebrow">Your Account</span>
+          <h2 id="ordersTitle">My Orders</h2>
+        </div>
+        <button class="icon-close" id="closeOrders" type="button" aria-label="Close my orders">&times;</button>
+      </div>
+      <div class="orders-body" id="ordersList" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Supabase client, menu and cart logic -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
